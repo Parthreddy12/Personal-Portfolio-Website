@@ -466,51 +466,11 @@ section {
     );
 }
 
-#skills::after {
-    position: absolute;
-    content: "";
-    top: 50%;
-    left: 46.5%;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: cyan;
-    filter: blur(150px);
-    display: block;
-}
-
-#skills::before {
-    position: absolute;
-    content: "";
-    top: 90px;
-    right: 100px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: cyan;
-    filter: blur(50px);
-    display: block;
-    opacity: 0;
-    animation: lightbulb 1s ease forwards;
-    animation-timeline: view(55% 0%);
-}
-
 .Languages {
     color: #38bdf8;
     font-size: 32px;
     margin-left: 20px;
     padding: 0 30px 30px 30px;
-}
-
-.idea-icon {
-    width: 200px;
-    position: absolute;
-    top: 0px;
-    right: 50px;
-    transform: translateX(-50%);
-    filter: drop-shadow(0 0 5px #00ffff);
-    animation: drop 5s ease;
-    animation-timeline: view();
 }
 
 .PS {
@@ -588,6 +548,7 @@ background:
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+    word-spacing: 160px;  
 
     margin: 0;
     color: #ff365d;
@@ -657,6 +618,7 @@ background:
 .poster-button {
     min-height: 42px;
     padding: 0 22px;
+    margin-bottom: 10px;
 
     display: inline-flex;
     align-items: center;
