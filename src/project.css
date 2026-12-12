@@ -62,7 +62,7 @@
 }
 
 .section-tag {
-    color: #ef4444;
+    color: var(--accent);
     font-size: 13px;
     letter-spacing: 5px;
     font-weight: 600;
@@ -75,7 +75,7 @@
 }
 
 .projects-heading h2 span {
-    color: #ef4444;
+    color: var(--accent);
 }
 
 .projects-heading p {
@@ -118,8 +118,8 @@
 
     transform-style: preserve-3d;
 
+    /* lift and tilt are driven by GSAP (src/animations.js) */
     transition:
-        transform 0.5s ease,
         border-color 0.5s ease,
         box-shadow 0.5s ease;
 }
@@ -127,13 +127,11 @@
 /* 3D hover */
 
 .project-card:hover {
-    transform: scale(1.02) translateY(-10px);
-
-    border-color: #ef4444;
+    border-color: var(--accent);
 
     box-shadow:
         0 25px 60px rgba(0, 0, 0, 0.6),
-        0 0 25px rgba(239, 68, 68, 0.12);
+        0 0 25px rgba(0, 183, 255, 0.12);
 }
 
 /* ==============================
@@ -208,7 +206,7 @@
     color: #fca5a5;
 
     background: rgba(127, 29, 29, 0.8);
-    border: 1px solid rgba(239, 68, 68, 0.4);
+    border: 1px solid rgba(0, 183, 255, 0.4);
 }
 
 .project-status.completed {
@@ -229,7 +227,7 @@
 .project-category {
     font-size: 11px;
     letter-spacing: 2px;
-    color: #ef4444;
+    color: var(--accent);
     font-weight: 600;
 }
 
@@ -273,7 +271,7 @@
 
 .project-tech span:hover {
     background: #7f1d1d;
-    border-color: #ef4444;
+    border-color: var(--accent);
     color: white;
 }
 
@@ -354,10 +352,6 @@
 
     .project-content h3 {
         font-size: 21px;
-    }
-
-    .project-card:hover {
-        transform: translateY(-6px);
     }
 
 }

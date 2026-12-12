@@ -223,10 +223,8 @@
         0 15px 35px rgba(0, 0, 0, 0.35),
         inset 0 0 15px rgba(0, 119, 255, 0.04);
 
-    animation: certificateFloat 5s ease-in-out infinite;
-
+    /* tilt is driven by GSAP (src/animations.js) */
     transition:
-        transform 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease,
         opacity 0.3s ease;
@@ -404,18 +402,16 @@
 }
 
 .certificate-card.show-card {
-    animation: cardAppear 0.45s ease both;
+    animation: cardAppear 0.45s ease both;   /* opacity only: GSAP owns the transform */
 }
 
 @keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(25px) scale(0.95);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
     }
 }
 

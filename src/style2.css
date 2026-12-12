@@ -12,7 +12,7 @@
     border-bottom-right-radius: 220px;
     border-bottom: none;
 
-    filter: drop-shadow(0 0 28px rgba(255, 0, 50, 0.25));
+    filter: drop-shadow(0 0 28px rgba(0, 183, 255, 0.25));
 
     animation: expand 1s ease forwards;
     z-index: 1;
@@ -46,8 +46,8 @@
     left: 0;
     bottom: 0;
     /* bottom: 140px; */
-    background: #ff0000;
-    box-shadow: 0px 0px 10px #ff0000;
+    background: var(--accent);
+    box-shadow: 0px 0px 10px var(--accent);
     border-radius: 100px 100px 0 0;
     animation: FadeUp 1s ease forwards;
 }
@@ -334,7 +334,7 @@ section {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background: #00ff1e;
+    background: var(--accent);
     animation: rotate3 1s linear infinite;
     filter: blur(150px);
     display: block;
@@ -348,7 +348,7 @@ section {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background: #00ff1e;
+    background: var(--accent);
     animation: rotate3 10s linear infinite;
 
     filter: blur(150px);
@@ -368,12 +368,12 @@ section {
     height: 106vh;
     border-radius: 100px;
     transform: translateY(80px);
-    background: #00ff1e;
+    background: var(--accent);
     box-shadow:
-        0 0 10px #00ff1e,
-        0 0 20px #00ff1e,
-        0 0 30px #00ff1e,
-        0 0 40px #00ff1e;
+        0 0 10px var(--accent),
+        0 0 20px var(--accent),
+        0 0 30px var(--accent),
+        0 0 40px var(--accent);
     display: block;
 }
 
@@ -502,12 +502,12 @@ section {
 background:
     radial-gradient(
         ellipse at 50% 85%,
-        rgba(255, 35, 75, 0.20),
+        rgba(0, 150, 255, 0.20),
         transparent 48%
     ),
     radial-gradient(
         ellipse at 0% 50%,
-        rgba(255, 35, 65, 0.10),
+        rgba(0, 183, 255, 0.10),
         transparent 45%
     ),
     linear-gradient(
@@ -546,12 +546,12 @@ background:
 
 .poster-series {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
     word-spacing: 160px;  
 
     margin: 0;
-    color: #ff365d;
+    color: #38bdf8;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.35em;
@@ -572,13 +572,14 @@ background:
     object-fit: contain;
     object-position: bottom center;
 
-    left: 50%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;   /* centred without a transform, so GSAP can tilt it */
     bottom: 0;
-    transform: translateX(-50%);
 
     border: none;
     border-radius: 0;
-    filter: drop-shadow(0 0 28px rgba(255, 0, 55, 0.25));
+    filter: drop-shadow(0 0 28px rgba(0, 183, 255, 0.25));
 
     -webkit-mask-image: linear-gradient(
         to bottom,
@@ -596,7 +597,7 @@ background:
         transparent 100%
     );
 
-    animation: posterRise 1.2s ease both;
+    animation: none;
     pointer-events: none;
 }
 
@@ -635,14 +636,13 @@ background:
     text-decoration: none;
 
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+    /* position is driven by the magnetic effect in src/animations.js */
     transition:
-        transform 0.3s ease,
         background 0.3s ease,
         box-shadow 0.3s ease;
 }
 
 .poster-button:hover {
-    transform: translateY(-3px);
     background: #38bdf8;
     box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
 }
@@ -658,17 +658,6 @@ background:
 }
 
 
-@keyframes posterRise {
-    from {
-        opacity: 0;
-        transform: translate(-50%, 30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-}
 
 /* Mobile layout */
 
@@ -722,9 +711,10 @@ background:
         max-width: 100%;
         max-height: 70%;
         height: auto;
-        left: 50%;
+        left: 0;
+        right: 0;
+        margin-inline: auto;
         bottom: 0;
-        transform: translateX(-50%);
         object-fit: contain;
         object-position: bottom center;
     }
@@ -743,159 +733,4 @@ background:
         font-size: 11px;
         padding: 10px 14px;
     }
-}
-
-
-/* Cinematic name intro */
-
-.poster-title h1 .name-left,
-.poster-title h1 .name-right {
-    display: inline-block;
-    opacity: 0;
-    animation-duration: 1.4s;
-    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
-    animation-fill-mode: forwards;
-}
-
-.poster-title h1 .name-left {
-    animation-name: parthEnter;
-}
-
-.poster-title h1 .name-right {
-    animation-name: barureEnter;
-    animation-delay: 0.15s;
-}
-
-@keyframes parthEnter {
-    from {
-        opacity: 0;
-        transform: translateX(-100vw);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes barureEnter {
-    from {
-        opacity: 0;
-        transform: translateX(100vw);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Show portrait after name animation */
-
-.poster-home .photo {
-    animation-delay: 1.8s;
-}
-
-/* Show bottom content after portrait starts */
-
-.poster-bottom {
-    opacity: 0;
-    animation: bottomReveal 0.8s ease 2.5s forwards;
-}
-
-@keyframes bottomReveal {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Name animation */
-.poster-title h1 .name-left,
-.poster-title h1 .name-right {
-    display: inline-block;
-    opacity: 0;
-    animation-duration: 1.5s;
-    animation-timing-function: ease;
-    animation-fill-mode: forwards;
-}
-
-.poster-title h1 .name-left {
-    animation-name: parthEnter;
-}
-
-.poster-title h1 .name-right {
-    animation-name: barureEnter;
-    animation-delay: 0.2s;
-}
-
-@keyframes parthEnter {
-    from {
-        opacity: 0;
-        transform: translateX(-100vw);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes barureEnter {
-    from {
-        opacity: 0;
-        transform: translateX(100vw);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Portrait appears after the names */
-.poster-home .photo {
-    animation-delay: 1.8s;
-}
-
-/* Bottom content appears last */
-.poster-bottom {
-    opacity: 0;
-    animation: bottomReveal 0.8s ease 2.5s forwards;
-}
-
-@keyframes bottomReveal {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Intro overlay */
-.portfolio-intro {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    z-index: 99999;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-.portfolio-intro.hide {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Hide website until intro finishes */
-body:not(.portfolio-intro-done) > *:not(.portfolio-intro) {
-    visibility: hidden;
-}
-
-body.portfolio-intro-done > *:not(.portfolio-intro) {
-    visibility: visible;
 }

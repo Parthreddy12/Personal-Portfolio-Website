@@ -42,46 +42,7 @@ filterButtons.forEach(button => {
 });
 
 
-/* =====================================
-   3D MOUSE TILT EFFECT
-===================================== */
-
-certificateCards.forEach(card => {
-
-    card.addEventListener("pointermove", event => {
-
-        // Disable tilt on touch devices
-        if (event.pointerType === "touch") return;
-
-        const rect = card.getBoundingClientRect();
-
-        const mouseX = event.clientX - rect.left;
-        const mouseY = event.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateY = ((mouseX - centerX) / centerX) * 8;
-        const rotateX = ((centerY - mouseY) / centerY) * 8;
-
-        card.style.transform = `
-            perspective(1000px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            translateY(-8px)
-            scale(1.02)
-        `;
-
-    });
-
-    card.addEventListener("pointerleave", () => {
-
-        // Reset card position
-        card.style.transform = "";
-
-    });
-
-});
+/* 3D mouse tilt now lives in src/animations.js (attachTilt) */
 
 
 /* =====================================

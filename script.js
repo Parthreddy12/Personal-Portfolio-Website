@@ -1,47 +1,40 @@
-// ===== SINGLE PAGE SCROLL ACTIVE NAVBAR (NAV FIXED) =====
+/* =====================================================
+   ACTIVE NAVIGATION LINK
+   -----------------------------------------------------
+   Highlights the nav link of the section that is
+   crossing the middle of the screen.
 
-const sections = document.querySelectorAll("section");
+   Uses IntersectionObserver (no scroll listener), so it is
+   cheap, and it works with normal scrolling and with the
+   Lenis smooth scrolling from src/smooth-scroll.js.
+===================================================== */
+
+const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
-const nav = document.querySelector("nav"); // select your navbar
-const navHeight = nav.offsetHeight;       // get navbar height
 
-window.addEventListener("scroll", () => {
-    let currentSection = "";
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - navHeight; // subtract nav height
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - sectionHeight / 3) {
-            currentSection = section.getAttribute("id");
-        }
+function setActiveLink(sectionId) {
+    navLinks.forEach((link) => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + sectionId
+        );
     });
+}
 
-    navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === "#" + currentSection) {
-            link.classList.add("active");
-        }
-    });
-});
-
-// ===== PORTFOLIO INTRO =====
-
-document.addEventListener("DOMContentLoaded", () => {
-    if (sessionStorage.getItem("portfolio_intro_completed")) {
-        document.body.classList.add("portfolio-intro-done");
-        return;
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+    },
+    {
+        // A thin band at the vertical middle of the screen:
+        // the section touching it is the "current" one.
+        rootMargin: "-50% 0px -50% 0px",
+        threshold: 0,
     }
+);
 
-    const intro = document.createElement("div");
-    intro.className = "portfolio-intro";
-    document.body.appendChild(intro);
-
-    setTimeout(() => {
-        document.body.classList.add("portfolio-intro-done");
-        intro.classList.add("hide");
-
-        sessionStorage.setItem("portfolio_intro_completed", "true");
-
-        setTimeout(() => intro.remove(), 700);
-    }, 5000);
-});
+sections.forEach((section) => sectionObserver.observe(section));

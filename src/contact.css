@@ -10,7 +10,7 @@
     overflow: hidden;
     background:
         radial-gradient(ellipse at 15% 50%,
-        rgba(255, 0, 50, 0.08), transparent 45%),
+        rgba(0, 183, 255, 0.08), transparent 45%),
         radial-gradient(ellipse at 85% 50%,
         rgba(0, 220, 255, 0.07), transparent 45%),
         #080d18;
@@ -38,8 +38,8 @@
 }
 
 .contact-heading h2 span {
-    color: #ff1744;
-    text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+    color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
 }
 
 .contact-heading p {
@@ -80,8 +80,8 @@
     border-radius: 22px;
 
     transform-style: preserve-3d;
+    /* tilt is driven by GSAP (src/animations.js) */
     transition:
-        transform 0.15s ease-out,
         border-color 0.4s ease,
         box-shadow 0.4s ease;
 
@@ -95,11 +95,11 @@
 /* CARD HOVER */
 
 .location-card:hover {
-    border-color: rgba(255, 30, 70, 0.7);
+    border-color: rgba(0, 183, 255, 0.7);
 
     box-shadow:
-        0 25px 60px rgba(255, 0, 50, 0.13),
-        0 0 25px rgba(255, 0, 50, 0.08);
+        0 25px 60px rgba(0, 183, 255, 0.13),
+        0 0 25px rgba(0, 183, 255, 0.08);
 }
 
 .email-card:hover {
@@ -127,7 +127,7 @@
 }
 
 .location-card .card-glow {
-    background: #ff1744;
+    background: #38bdf8;
 }
 
 .email-card .card-glow {
@@ -161,12 +161,12 @@
 }
 
 .location-icon {
-    color: #ff1744;
-    background: rgba(255, 23, 68, 0.12);
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
 
-    border: 1px solid rgba(255, 23, 68, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.35);
 
-    box-shadow: 0 0 30px rgba(255, 23, 68, 0.12);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);
 }
 
 .email-icon {
@@ -303,14 +303,14 @@
 }
 
 .location-link {
-    color: #ff526e;
-    border: 1px solid rgba(255, 23, 68, 0.5);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.5);
 }
 
 .location-link:hover {
     color: white;
-    background: #ff1744;
-    box-shadow: 0 0 25px rgba(255, 23, 68, 0.4);
+    background: #38bdf8;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
     transform: translateY(-4px);
 }
 

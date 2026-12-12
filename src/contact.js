@@ -1,45 +1,5 @@
 
-// ==================================
-// 3D CONTACT CARD MOUSE TILT
-// ==================================
-
-const contactCards = document.querySelectorAll(".contact-card");
-
-const isTouchDevice =
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-if (isTouchDevice) {
-
-    contactCards.forEach((card) => {
-
-        card.addEventListener("mousemove", (event) => {
-
-            const rect = card.getBoundingClientRect();
-
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateY = ((x - centerX) / centerX) * 8;
-            const rotateX = ((centerY - y) / centerY) * 8;
-
-            card.style.transform =
-                `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-
-        });
-
-        card.addEventListener("mouseleave", () => {
-
-            card.style.transform =
-                "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-
-        });
-
-    });
-
-}
+// 3D card tilt now lives in src/animations.js (attachTilt)
 
 
 // ==================================

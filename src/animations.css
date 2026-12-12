@@ -1,0 +1,67 @@
+/* =====================================================
+   ANIMATION SUPPORT STYLES  (motion itself: src/animations.js)
+   -----------------------------------------------------
+   Everything inside ".js-anim" is only applied while the
+   animation scripts are running. Without them (reduced
+   motion, blocked script) the page simply shows normally.
+===================================================== */
+
+/* ---------- Starting states: hidden until GSAP reveals them ---------- */
+
+.js-anim .poster-title h1 .name-left,
+.js-anim .poster-title h1 .name-right,
+.js-anim .poster-home .photo,
+.js-anim .poster-series,
+.js-anim .poster-bottom,
+.js-anim .about-section-title,
+.js-anim .about-containt1,
+.js-anim .about-containt2,
+.js-anim .skills-heading > *,
+.js-anim .skill-card,
+.js-anim .projects-heading > *,
+.js-anim .project-card,
+.js-anim .certificate-heading > *,
+.js-anim .stat-box,
+.js-anim .certificate-filters,
+.js-anim .certificate-card,
+.js-anim .resume-content > *,
+.js-anim .resume-visual,
+.js-anim .contact-heading > *,
+.js-anim .contact-card {
+    opacity: 0;
+}
+
+/* The certificate filter shows cards again with its own fade */
+.js-anim .certificate-card.show-card {
+    opacity: 1;
+}
+
+/* ---------- Hero ---------- */
+
+.poster-home {
+    isolation: isolate;
+}
+
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Letters of the name (created by splitChars in animations.js) */
+.poster-title .char {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+.poster-home .photo {
+    will-change: transform;
+}
+
+/* Magnetic button */
+.poster-button {
+    will-change: transform;
+}
