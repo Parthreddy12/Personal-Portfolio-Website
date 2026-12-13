@@ -4,980 +4,754 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parth Barure | The Series - Developer Portfolio</title>
     <meta name="description"
-        content="Parth Barure - B.Sc. Computer Science student and developer. Projects, certificates, resume and contact details.">
-    <meta name="theme-color" content="#010409">
-    <title>Parth Barure | Computer Science Student &amp; Developer</title>
-    <!-- Animation gate: hides animated elements until GSAP reveals them.
-         Skipped for reduced motion, and switched off again if the scripts fail. -->
+        content="Parth Barure - B.Sc. Computer Science student and developer. Projects, certificates, skills, resume and contact details, presented as a series.">
+    <meta name="theme-color" content="#0a0a0d">
+
+    <link rel="preload" href="Images/45354622428.png" as="image">
+    <link rel="stylesheet" href="vendor/lenis.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Intro gate: locks scrolling while the intro plays. Skipped for reduced motion. -->
     <script>
         (function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             var root = document.documentElement;
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            root.classList.add("js-anim");
+            root.classList.add(reduce ? "no-intro" : "is-intro");
+            // safety net: if the scripts fail, never leave the intro covering the site
             setTimeout(function () {
-                if (!window.__animReady) root.classList.remove("js-anim");
-            }, 4000);
+                if (!window.__streamReady) {
+                    root.classList.remove("is-intro");
+                    root.classList.add("no-intro");
+                }
+            }, 6000);
         })();
     </script>
-    <link rel="stylesheet" href="vendor/lenis.css">
-    <link rel="stylesheet" href="src/header-footer.css">
-    <link rel="stylesheet" href="src/style2.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="src/Animatins.css">
-    <link rel="stylesheet" href="src/skills-animation.css">
-    <link rel="stylesheet" href="src/project.css">
-    <link rel="stylesheet" href="src/certificates.css">
-    <link rel="stylesheet" href="src/resume.css">
-    <link rel="stylesheet" href="src/contact.css">
-    <link rel="stylesheet" href="src/animations.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-    <nav>
-        <div class="brand">
-            <h1 class="logo fade-in" style="animation-delay: 1.35s;">PB</h1>
-            <h3 class="name fade-in" style="animation-delay: 1.4s;">Parth Barure</h3>
-        </div>
-        <ul>
-            <li class="slide-up" style="animation-delay: 0.4s;"><a class="nav-link active" href="#home"><i
-                        class="fas fa-home"></i><br><span>Home</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.3s;"><a class="nav-link" href="#about"><i
-                        class="fas fa-user"></i><br><span>About</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.2s;"><a class="nav-link" href="#skills"><i
-                        class="fas fa-code"></i><br><span>Skills</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.1s;"><a class="nav-link" href="#projects"><i
-                        class="fas fa-project-diagram"></i><br><span>Projects</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.2s;"><a class="nav-link" href="#certificates"><i
-                        class="fas fa-certificate"></i><br><span>Certificates</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.3s;"><a class="nav-link" href="#resume"><i
-                        class="fas fa-file-alt"></i><br><span>Resume</span></a></li>
-            <li class="slide-up" style="animation-delay: 0.4s;"><a class="nav-link" href="#contact"><i
-                        class="fas fa-envelope"></i><br><span>Contact</span></a></li>
-        </ul>
-    </nav>
-</header>
+    <!-- =====================================================
+         INTRO: title reveal, then "Who's watching?"
+    ===================================================== -->
+    <div class="intro" id="intro" aria-label="Portfolio intro">
 
-    <section id="home" class="section poster-home">
+        <!-- Step 1: title -->
+        <section class="intro-title" id="introTitle">
+            <div class="intro-glow" aria-hidden="true"></div>
+            <img class="intro-photo" src="Images/45354622428.png" alt="Portrait of Parth Barure">
+            <div class="intro-streak" aria-hidden="true"></div>
 
-        <div class="poster-title">
-            <h1>
-                <span class="name-left">PARTH</span>
-                <span class="name-right">BARURE</span>
-            </h1>
-        </div>
-
-        <img class="photo" src="Images/45354622428.png" alt="Parth Barure">
-
-        <p class="poster-series">PERSONAL PORTFOLIO</p>
-        <div class="poster-bottom">
-            <p class="poster-caption">
-                B.SC. COMPUTER SCIENCE • DEVELOPER
-            </p>
-
-            <a href="#about" class="poster-button">
-                <span>EXPLORE PORTFOLIO</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-
-    </section>
-
-
-    <!-- ---------------------------about section ---------------------------------------->
-    <section id="about" class="section">
-        <div class="about-content">
-            <h2 class="about-section-title">About Me</h2>
-            <div class="about-containt1">
-                <h2 class="Introduction">Introduction</h2>
-                <p class="introduction active">
-                    I am Parth Barure, Bsc Computer Science student and a passionate Frontend Developer. I love creating
-                    beautiful and
-                    functional websites that provide an exceptional user experience. With a strong foundation in HTML,
-                    CSS, and
-                    JavaScript, I am constantly exploring new technologies and techniques to enhance my skills and stay
-                    up-to-date
-                    with the latest trends in web development.
-                </p>
+            <div class="intro-copy">
+                <h1 class="intro-name" aria-label="Parth Barure">
+                    <span class="intro-word" data-word="PARTH">PARTH</span>
+                    <span class="intro-word" data-word="BARURE">BARURE</span>
+                </h1>
+                <p class="intro-series">THE SERIES</p>
+                <p class="intro-meta">B.Sc. Computer Science &bull; Developer &bull; Latur, India</p>
+                <button class="btn btn-light intro-play" id="introPlay" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                    Play
+                </button>
             </div>
-            <div class="about-containt2">
-                <h2 class="Introduction">Education</h2>
-                <p class="introduction">
-                    BSc in Computer Science at
-                    Swami Vivekanand Mahavidyalaya Latur – (2024-2027) <br><br>
-                    12th Science at Jaikranti Junior College Latur – 2024 <br><br>
-                    10th at Shree Keshavraj Vidyalay Latur – 2022
-                </p>
-            </div>
-            <div class="about-containt1">
-                <h2 class="Introduction">Career goal / Interest</h2>
-                <p class="introduction">
-                    My career goal is to become an Ethical Hacker or Cybersecurity Engineer but side by side Frontend
-                    Developer, because I love to design web sites and creating engaging and user-friendly web
-                    applications.
-                    I am interested in exploring various aspects of web development, including responsive design, user
-                    experience (UX)
-                    principles, and the latest frontend frameworks. I aspire to work on innovative projects that
-                    challenge my skills
-                    and contribute to the digital landscape.
-                </p>
-            </div>
-        </div>
-    </section>
-    <!-- ---------------------------skill section ---------------------------------------->
+            <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+        </section>
 
-    <section id="skills" class="skills-section">
-        <div class="skills-heading">
-            <span>MY EXPERTISE</span>
-            <h2>Technologies I Work With</h2>
-            <p>Tools and technologies I use to build and analyze.</p>
-        </div>
+        <!-- Step 2: profile picker -->
+        <section class="intro-profiles" id="introProfiles" aria-labelledby="whoTitle" hidden>
+            <h2 id="whoTitle">Who's watching?</h2>
 
-        <div class="skills-groups">
-
-            <article class="skill-card">
-                <header class="skill-card-head">
-                    <span class="skill-card-icon"><i class="fa-solid fa-terminal"></i></span>
-                    <div>
-                        <h3>Programming</h3>
-                        <p>Languages I write and practise in.</p>
-                    </div>
-                </header>
-                <ul class="skill-list">
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">Python</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">Java</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">C</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">C++</span>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="skill-card">
-                <header class="skill-card-head">
-                    <span class="skill-card-icon"><i class="fa-solid fa-laptop-code"></i></span>
-                    <div>
-                        <h3>Frontend</h3>
-                        <p>Interfaces that look good and work well.</p>
-                    </div>
-                </header>
-                <ul class="skill-list">
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">HTML</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">CSS</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">JavaScript</span>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="skill-card">
-                <header class="skill-card-head">
-                    <span class="skill-card-icon"><i class="fa-solid fa-server"></i></span>
-                    <div>
-                        <h3>Backend</h3>
-                        <p>Server logic and data storage.</p>
-                    </div>
-                </header>
-                <ul class="skill-list">
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">Flask</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">MySQL</span>
-                    </li>
-                </ul>
-            </article>
-
-            <article class="skill-card">
-                <header class="skill-card-head">
-                    <span class="skill-card-icon"><i class="fa-solid fa-chart-column"></i></span>
-                    <div>
-                        <h3>Data Analysis</h3>
-                        <p>Turning raw data into insight.</p>
-                    </div>
-                </header>
-                <ul class="skill-list">
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">Pandas</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">NumPy</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/microsoftexcel.svg" alt="" loading="lazy" data-icon="excel"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">Excel</span>
-                    </li>
-                    <li class="skill-chip">
-                        <span class="skill-icon"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" loading="lazy"
-                                onerror="this.style.display='none'"></span>
-                        <span class="skill-name">SQL</span>
-                    </li>
-                </ul>
-            </article>
-        </div>
-    </section>
-
-    <!-- ---------------------------Projects section ---------------------------------------->
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="projects-section">
-
-        <div class="projects-heading">
-            <span class="section-tag">MY WORK</span>
-            <h2>Featured <span>Projects</span></h2>
-            <p>Some of the projects I have built and worked on.</p>
-        </div>
-
-        <div class="projects-container">
-
-            <!-- PROJECT 1 -->
-            <div class="project-card">
-
-                <div class="project-image">
-                    <img src="Images/careergenie.png" alt="CareerGenie AI project preview">
-
-                    <span class="project-number">01</span>
-
-                    <span class="project-status">
-                        In Development
+            <div class="profile-grid">
+                <button class="profile" type="button" data-profile="Parth" data-target="#home">
+                    <span class="profile-art profile-art--photo">
+                        <img src="Images/45354622428.png" alt="">
+                        <em class="profile-badge">NEW</em>
                     </span>
-                </div>
-
-                <div class="project-content">
-
-                    <span class="project-category">AI / WEB DEVELOPMENT</span>
-
-                    <h3>CareerGenie AI</h3>
-
-                    <p>
-                        A personalized job preparation platform that
-                        provides resume analysis, ATS scoring, job
-                        recommendations and AI-powered interview practice.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>MySQL</span>
-                        <span>Gemini API</span>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://github.com/Parthreddy12/CareerGenie-AI-Personalized-Job-Preparation-Platform"
-                            target="_blank" rel="noopener noreferrer">
-                            GitHub ↗
-                        </a>
-                    </div>
-
-                </div>
+                    <strong>Parth</strong>
+                    <small>The full story, in order</small>
+                </button>
+                <button class="profile" type="button" data-profile="Recruiter" data-target="#resume">
+                    <span class="profile-art profile-art--blue"><b>R</b></span>
+                    <strong>Recruiter</strong>
+                    <small>Resume, certificates and contact</small>
+                </button>
+                <button class="profile" type="button" data-profile="Developer" data-target="#originals">
+                    <span class="profile-art profile-art--green"><b>&lt;/&gt;</b></span>
+                    <strong>Developer</strong>
+                    <small>Projects, skills and code</small>
+                </button>
+                <button class="profile" type="button" data-profile="Explorer" data-target="#home">
+                    <span class="profile-art profile-art--gold"><b>&#10022;</b></span>
+                    <strong>Explorer</strong>
+                    <small>Wander freely</small>
+                </button>
             </div>
 
-
-            <!-- PROJECT 2 -->
-            <div class="project-card">
-
-                <div class="project-image">
-                    <img src="Images/college-portal.png" alt="College Information Portal preview">
-
-                    <span class="project-number">02</span>
-
-                    <span class="project-status completed">
-                        Completed
-                    </span>
-                </div>
-
-                <div class="project-content">
-
-                    <span class="project-category">WEB DEVELOPMENT</span>
-
-                    <h3>College Information Portal</h3>
-
-                    <p>
-                        A college information website designed to provide
-                        students with easy access to college information
-                        and academic resources.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://github.com/Parthreddy12/SVML-learnspace-acadmic-resources-portal"
-                            target="_blank" rel="noopener noreferrer">
-                            GitHub ↗
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-
-            <!-- PROJECT 3 -->
-            <div class="project-card">
-
-                <div class="project-image">
-                    <img src="Images/cyber-shield.png" alt="Cyber Shield Login System preview">
-
-                    <span class="project-number">03</span>
-
-                    <span class="project-status completed">
-                        Completed
-                    </span>
-                </div>
-
-                <div class="project-content">
-
-                    <span class="project-category">PYTHON DEVELOPMENT</span>
-
-                    <h3>Cyber Shield Login System</h3>
-
-                    <p>
-                        A Python-based login system featuring password
-                        masking, password validation and OTP verification.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>Python</span>
-                        <span>OTP</span>
-                        <span>Authentication</span>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ---------------------------Certificates section ---------------------------------------->
-
-    <!-- CERTIFICATES SECTION -->
-    <section id="certificates" class="certificate-section">
-
-        <div class="certificate-heading">
-            <span class="certificate-tag">MY LEARNING JOURNEY</span>
-
-            <h2>
-                Certificates <span>& Achievements</span>
-            </h2>
-
-            <p>
-                Every certificate represents a new skill,
-                experience and milestone in my journey.
-            </p>
-        </div>
-
-        <!-- Achievement Statistics -->
-        <div class="certificate-stats">
-            <div class="stat-box">
-                <h3>17+</h3>
-                <p>Total Certificates</p>
-            </div>
-
-            <div class="stat-box">
-                <h3>06</h3>
-                <p>Online Certificates</p>
-            </div>
-
-            <div class="stat-box">
-                <h3>11</h3>
-                <p>Offline Certificates</p>
-            </div>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="certificate-filters">
-
-            <button class="filter-btn active" data-filter="all">
-                All Certificates
-            </button>
-
-            <button class="filter-btn" data-filter="programming">
-                Programming
-            </button>
-
-            <button class="filter-btn" data-filter="web">
-                Web Development
-            </button>
-
-            <button class="filter-btn" data-filter="data">
-                Data Analysis
-            </button>
-
-            <button class="filter-btn" data-filter="other">
-                Other
-            </button>
-
-        </div>
-
-        <!-- Certificate Grid -->
-
-        <div class="certificate-grid">
-
-            <!-- 01 HTML -->
-            <article class="certificate-card" data-category="web">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Introduction%20to%20HTML.jpg" alt="Introduction to HTML certificate">
-                    <span class="certificate-number">01</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Introduction%20to%20HTML.jpg"
-                        data-title="Introduction to HTML">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">WEB DEVELOPMENT</span>
-                    <h3>Introduction to HTML</h3>
-                    <p>HTML Fundamentals</p>
-                </div>
-            </article>
-
-
-            <!-- 02 Python -->
-            <article class="certificate-card" data-category="programming">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Introduction%20to%20Python.jpg"
-                        alt="Introduction to Python certificate">
-                    <span class="certificate-number">02</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Introduction%20to%20Python.jpg"
-                        data-title="Introduction to Python">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">PROGRAMMING</span>
-                    <h3>Introduction to Python</h3>
-                    <p>Python Fundamentals</p>
-                </div>
-            </article>
-
-
-            <!-- 03 Excel -->
-            <article class="certificate-card" data-category="data">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Microsoft%20excel%20Beginner%20to%20Advance.png"
-                        alt="Microsoft Excel certificate">
-                    <span class="certificate-number">03</span>
-                    <button class="view-certificate"
-                        data-image="Images/Certificates/Microsoft%20excel%20Beginner%20to%20Advance.png"
-                        data-title="Microsoft Excel Beginner to Advance">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">DATA ANALYSIS</span>
-                    <h3>Microsoft Excel Beginner to Advance</h3>
-                    <p>Microsoft Excel</p>
-                </div>
-            </article>
-
-
-            <!-- 04 Python Intermediate -->
-            <article class="certificate-card" data-category="programming">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Python%20intermediate.jpg" alt="Python Intermediate certificate">
-                    <span class="certificate-number">04</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Python%20intermediate.jpg"
-                        data-title="Python Intermediate">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">PROGRAMMING</span>
-                    <h3>Python Intermediate</h3>
-                    <p>Python Programming</p>
-                </div>
-            </article>
-
-
-            <!-- 05 Additional Certificate -->
-            <article class="certificate-card" data-category="other">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Certificate.png" alt="Additional certificate">
-                    <span class="certificate-number">05</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Certificate.png"
-                        data-title="Additional Certificate">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">ACHIEVEMENT</span>
-                    <h3>Additional Certificate</h3>
-                    <p>Certificate Achievement</p>
-                </div>
-            </article>
-
-
-            <!-- 06 C -->
-            <article class="certificate-card" data-category="programming">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Introduction%20to%20C.jpg" alt="Introduction to C certificate">
-                    <span class="certificate-number">06</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Introduction%20to%20C.jpg"
-                        data-title="Introduction to C">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">PROGRAMMING</span>
-                    <h3>Introduction to C</h3>
-                    <p>C Programming</p>
-                </div>
-            </article>
-
-
-            <!-- 07 C++ -->
-            <article class="certificate-card" data-category="programming">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Introduction%20to%20C%2B%2B.jpg"
-                        alt="Introduction to C++ certificate">
-                    <span class="certificate-number">07</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Introduction%20to%20C%2B%2B.jpg"
-                        data-title="Introduction to C++">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">PROGRAMMING</span>
-                    <h3>Introduction to C++</h3>
-                    <p>C++ Programming</p>
-                </div>
-            </article>
-
-
-            <!-- 08 CSS -->
-            <article class="certificate-card" data-category="web">
-                <div class="certificate-image">
-                    <img src="Images/Certificates/Introduction%20to%20CSS.jpg" alt="Introduction to CSS certificate">
-                    <span class="certificate-number">08</span>
-                    <button class="view-certificate" data-image="Images/Certificates/Introduction%20to%20CSS.jpg"
-                        data-title="Introduction to CSS">
-                        <i class="fas fa-expand"></i> View Certificate
-                    </button>
-                </div>
-                <div class="certificate-info">
-                    <span class="certificate-category">WEB DEVELOPMENT</span>
-                    <h3>Introduction to CSS</h3>
-                    <p>CSS Fundamentals</p>
-                </div>
-            </article>
-
-        </div>
-
-        <p class="certificate-note">
-            More certificates and achievements will be added soon.
-        </p>
-
-    </section>
-
-
-    <!-- Certificate Preview Popup -->
-    <div class="certificate-modal" id="certificateModal" data-lenis-prevent>
-
-        <div class="modal-content">
-
-            <button class="modal-close" id="closeCertificate" aria-label="Close certificate preview">
-                &times;
-            </button>
-
-            <h3 id="modalTitle">Certificate Preview</h3>
-
-            <img id="modalCertificate" src="" alt="Full-size certificate preview">
-
-            <a id="downloadCertificate" href="" download class="download-certificate">
-                <i class="fas fa-download"></i>
-                Download Certificate
-            </a>
-
-        </div>
-
+            <p class="profile-note">Every profile shows the same portfolio, just starting in a different place.</p>
+        </section>
     </div>
 
+    <!-- =====================================================
+         TOP BAR
+    ===================================================== -->
+    <header class="topbar" id="topbar">
+        <a class="brand" href="#home" aria-label="Parth Barure - home">
+            <span class="brand-mark">PB</span>
+            <span class="brand-name">PARTH</span>
+        </a>
 
-    <!-- ---------------------------Resume section ---------------------------------------->
+        <nav class="nav" id="nav" aria-label="Main">
+            <a class="nav-link is-active" href="#home">Home</a>
+            <a class="nav-link" href="#story">Story</a>
+            <a class="nav-link" href="#moments">Certificates</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#originals">Projects</a>
+            <a class="nav-link" href="#resume">Resume</a>
+            <a class="nav-link" href="#contact">Contact</a>
+        </nav>
 
-    <!-- ================= RESUME SECTION ================= -->
+        <div class="topbar-right">
+            <button class="profile-chip" id="profileChip" type="button" aria-label="Switch profile">
+                <span class="profile-chip-avatar" id="profileAvatar">P</span>
+                <span class="profile-chip-name" id="profileName">Parth</span>
+            </button>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
 
-    <section class="resume-section" id="resume">
+    <main id="main">
 
-        <div class="resume-container">
+        <!-- =====================================================
+             HERO
+        ===================================================== -->
+        <section class="hero" id="home">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <img class="hero-photo" src="Images/45354622428.png" alt="Parth Barure" fetchpriority="high">
 
-            <!-- LEFT CONTENT -->
-            <div class="resume-content">
-
-                <span class="resume-subtitle">
-                    <span class="subtitle-line"></span>
-                    MY RESUME
-                </span>
-
-                <h2 class="resume-heading">
-                    Turning Skills Into
-                    <span>Opportunities.</span>
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-mark">P</span> THE SERIES</p>
+                <h2 class="hero-title" aria-label="Parth Barure">
+                    <span>PARTH</span> <span>BARURE</span>
                 </h2>
-
-                <h3 class="resume-name">Parth Barure</h3>
-
-                <p class="resume-role">
-                    Aspiring Data Analyst
+                <ul class="hero-tags" aria-label="Quick facts">
+                    <li class="tag-box">B.Sc. CS</li>
+                    <li>2024 &ndash; 2027</li>
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>Web</li>
+                </ul>
+                <p class="hero-desc">
+                    Computer Science student from Latur, passionate about data analysis, Python and technology.
+                    I enjoy turning data into insight and building practical solutions through programming.
                 </p>
-
-                <p class="resume-description">
-                    I am a Computer Science student passionate about
-                    data analysis, Python and technology. I enjoy
-                    transforming data into meaningful insights and
-                    building practical solutions through programming.
-                </p>
-
-                <!-- SKILLS -->
-                <div class="resume-skills">
-
-                    <span>Python</span>
-                    <span>SQL</span>
-                    <span>Excel</span>
-                    <span>Pandas</span>
-                    <span>NumPy</span>
-
-                </div>
-
-                <!-- BUTTONS -->
-                <div class="resume-buttons">
-
-                    <a href="assets/Parth-Barure-Resume.pdf" download class="resume-btn primary-btn">
-
-                        <i class="fa-solid fa-download"></i>
-                        Download Resume
-
+                <div class="hero-actions">
+                    <a class="btn btn-light" href="#story">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                        Play
                     </a>
+                    <button class="btn btn-glass" id="infoBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>
+                        More Info
+                    </button>
+                </div>
+            </div>
 
-                    <a href="assets/Parth-Barure-Resume.pdf" target="_blank" rel="noopener noreferrer"
-                        class="resume-btn secondary-btn">
-
-                        <i class="fa-regular fa-eye"></i>
-                        View Resume
-
+            <div class="explore" aria-label="Continue exploring">
+                <h3 class="row-title">Continue Exploring</h3>
+                <div class="explore-row">
+                    <a class="explore-card explore-card--violet" href="#story">
+                        <span class="explore-ep">EP 01</span>
+                        <strong>The Full Story</strong>
+                        <small>About and education</small>
                     </a>
-
+                    <a class="explore-card explore-card--red" href="#moments">
+                        <span class="explore-ep">EP 02</span>
+                        <strong>Top Moments</strong>
+                        <small>Certificates</small>
+                    </a>
+                    <a class="explore-card explore-card--teal" href="#skills">
+                        <span class="explore-ep">EP 03</span>
+                        <strong>My Skill Universe</strong>
+                        <small>Languages and tools</small>
+                    </a>
+                    <a class="explore-card explore-card--gold" href="#originals">
+                        <span class="explore-ep">EP 04</span>
+                        <strong>Originals</strong>
+                        <small>Projects I built</small>
+                    </a>
                 </div>
+            </div>
+        </section>
 
-                <div class="resume-footer-text">
-                    <i class="fa-solid fa-circle-check"></i>
-                    Available for Data Analyst Internship
-                </div>
+        <!-- =====================================================
+             STORY (About)
+        ===================================================== -->
+        <section class="section story" id="story">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 01 &bull; ABOUT ME</p>
+                <h2 class="section-title">The Full Story</h2>
+            </header>
 
+            <div class="story-grid">
+                <article class="panel story-main" data-reveal>
+                    <h3>Parth Barure</h3>
+                    <p class="story-role">B.Sc. Computer Science student &bull; Developer</p>
+                    <p>
+                        I am Parth Barure, a B.Sc. Computer Science student and a passionate Frontend Developer. I love
+                        creating beautiful and functional websites that provide an exceptional user experience. With a
+                        strong foundation in HTML, CSS, and JavaScript, I am constantly exploring new technologies and
+                        techniques to enhance my skills and stay up-to-date with the latest trends in web development.
+                    </p>
+                    <h4>Career goal</h4>
+                    <p>
+                        My career goal is to become an Ethical Hacker or Cybersecurity Engineer, side by side with
+                        Frontend Development, because I love to design websites and create engaging and user-friendly
+                        web applications. I am interested in exploring responsive design, user experience (UX)
+                        principles, and the latest frontend frameworks. I aspire to work on innovative projects that
+                        challenge my skills and contribute to the digital landscape.
+                    </p>
+                </article>
+
+                <aside class="panel story-side" data-reveal>
+                    <h4>Education</h4>
+                    <ol class="edu">
+                        <li>
+                            <span class="edu-year">2024 &ndash; 2027</span>
+                            <strong>B.Sc. Computer Science</strong>
+                            <small>Swami Vivekanand Mahavidyalaya, Latur</small>
+                        </li>
+                        <li>
+                            <span class="edu-year">2024</span>
+                            <strong>12th Science</strong>
+                            <small>Jaikranti Junior College, Latur</small>
+                        </li>
+                        <li>
+                            <span class="edu-year">2022</span>
+                            <strong>10th</strong>
+                            <small>Shree Keshavraj Vidyalay, Latur</small>
+                        </li>
+                    </ol>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TOP MOMENTS (Certificates)
+        ===================================================== -->
+        <section class="section moments" id="moments">
+            <header class="section-head">
+                <p class="eyebrow gold">EPISODE 02 &bull; CERTIFICATES</p>
+                <h2 class="section-title">Top Moments</h2>
+                <p class="section-sub"><span id="momentCount">8</span> certificates. Select one to view it.</p>
+            </header>
+
+            <div class="chips" role="group" aria-label="Filter certificates">
+                <button class="chip is-active" type="button" data-filter="all">All</button>
+                <button class="chip" type="button" data-filter="programming">Programming</button>
+                <button class="chip" type="button" data-filter="web">Web Development</button>
+                <button class="chip" type="button" data-filter="data">Data Analysis</button>
+                <button class="chip" type="button" data-filter="other">Other</button>
             </div>
 
-
-            <!-- RIGHT 3D RESUME -->
-            <div class="resume-visual">
-
-                <div class="resume-glow"></div>
-
-                <div class="resume-orbit orbit-one"></div>
-                <div class="resume-orbit orbit-two"></div>
-
-                <div class="resume-float" id="resumeFloat">
-
-                    <div class="resume-paper">
-
-                        <!-- PAPER HEADER -->
-                        <div class="paper-header">
-
-                            <div>
-                                <h2>PARTH BARURE</h2>
-                                <p>ASPIRING DATA ANALYST</p>
-                            </div>
-
-                            <div class="paper-icon">
-                                <i class="fa-solid fa-file-lines"></i>
-                            </div>
-
-                        </div>
-
-                        <div class="paper-divider"></div>
-
-                        <!-- CONTACT -->
-                        <div class="paper-contact">
-                            <span><i class="fa-solid fa-envelope"></i>
-                                parthbarure5@gmail.com</span>
-
-                            <span><i class="fa-solid fa-location-dot"></i>
-                                Latur, Maharashtra</span>
-
-                            <span><i class="fa-brands fa-linkedin"></i>
-                                LinkedIn Profile</span>
-                        </div>
-
-                        <!-- PROFILE -->
-                        <div class="paper-section">
-
-                            <h3>PROFILE</h3>
-
-                            <p>
-                                Computer Science student interested in
-                                Data Analysis, Python and problem solving.
-                                Passionate about learning and applying
-                                analytical skills to real-world projects.
-                            </p>
-
-                        </div>
-
-                        <!-- EDUCATION -->
-                        <div class="paper-section">
-
-                            <h3>EDUCATION</h3>
-
-                            <div class="paper-item">
-                                <strong>B.Sc. Computer Science</strong>
-                                <p>Swami Vivekanand Mahavidyalaya, Latur</p>
-                                <small>2024 – 2027</small>
-                            </div>
-
-                        </div>
-
-                        <!-- SKILLS -->
-                        <div class="paper-section">
-
-                            <h3>TECHNICAL SKILLS</h3>
-
-                            <div class="paper-skills">
-                                <span>Python</span>
-                                <span>SQL</span>
-                                <span>Excel</span>
-                                <span>Pandas</span>
-                                <span>NumPy</span>
-                                <span>HTML</span>
-                                <span>CSS</span>
-                            </div>
-
-                        </div>
-
-                        <!-- PROJECT -->
-                        <div class="paper-section">
-
-                            <h3>PROJECT</h3>
-
-                            <div class="paper-item">
-                                <strong>CareerGenie AI</strong>
-                                <p>
-                                    Personalized Job Preparation Platform
-                                </p>
-                                <small>AI Module Developer</small>
-                            </div>
-
-                        </div>
-
-                        <!-- BOTTOM -->
-                        <div class="paper-bottom">
-                            <span>PARTH BARURE</span>
-                            <span>01 / 01</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- FLOATING TAGS -->
-                <div class="resume-floating-tag tag-python">
-                    <i class="fa-brands fa-python"></i> Python
-                </div>
-
-                <div class="resume-floating-tag tag-sql">
-                    <i class="fa-solid fa-database"></i> SQL
-                </div>
-
-                <div class="resume-floating-tag tag-excel">
-                    <i class="fa-solid fa-table"></i> Excel
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= END RESUME SECTION ================= -->
-
-    <!-- ---------------------------Contact section ---------------------------------------->
-
-<!-- LOCATION & CONTACT SECTION -->
-<section class="contact-section" id="contact">
-
-    <div class="contact-heading">
-        <span class="section-tag">GET IN TOUCH</span>
-        <h2>Let's <span>Connect</span></h2>
-        <p>Have an opportunity or an interesting idea?
-           Let's make something great together.</p>
-    </div>
-
-    <div class="contact-container">
-
-        <!-- LOCATION CARD -->
-        <div class="contact-card location-card">
-
-            <div class="card-glow"></div>
-
-            <div class="card-content">
-
-                <div class="contact-icon location-icon">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-
-                <span class="card-label">MY LOCATION</span>
-
-                <h3>Based in India</h3>
-
-                <p class="card-description">
-                    Latur, Maharashtra
-                    <br>
-                    India
-                </p>
-
-                <div class="location-status">
-                    <span class="status-dot"></span>
-                    Available for opportunities
-                </div>
-
-                <a href="https://www.google.com/maps/search/?api=1&query=Latur%2C+Maharashtra%2C+India"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="contact-link location-link">
-
-                    Explore Location
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                </a>
-
-            </div>
-
-            <div class="card-number">01</div>
-
-        </div>
-
-
-        <!-- CONTACT CARD -->
-        <div class="contact-card email-card">
-
-            <div class="card-glow"></div>
-
-            <div class="card-content">
-
-                <div class="contact-icon email-icon">
-                    <i class="fa-solid fa-envelope"></i>
-                </div>
-
-                <span class="card-label">CONTACT ME</span>
-
-                <h3>Let's Talk</h3>
-
-                <p class="card-description">
-                    Have a project, job opportunity
-                    or just want to say hello?
-                </p>
-
-                <div class="email-address">
-                    <span id="portfolioEmail">
-                        parthbarure5@gmail.com
-                    </span>
-
-                    <button class="copy-email"
-                            id="copyEmail"
-                            aria-label="Copy email address"
-                            title="Copy email">
-
-                        <i class="fa-regular fa-copy"></i>
-
+            <div class="row-wrap">
+                <button class="row-arrow row-arrow--prev" type="button" data-row="momentRow" data-dir="-1"
+                    aria-label="Scroll certificates left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z" />
+                    </svg>
+                </button>
+
+                <div class="row" id="momentRow" tabindex="0" aria-label="Certificates">
+                    <button class="moment" type="button" data-category="web" data-title="Introduction to HTML"
+                        data-image="Images/Certificates/Introduction%20to%20HTML.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Introduction%20to%20HTML.jpg"
+                                alt="Introduction to HTML certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Introduction to HTML</strong>
+                        <small>Web Development</small>
+                    </button>
+                    <button class="moment" type="button" data-category="programming"
+                        data-title="Introduction to Python"
+                        data-image="Images/Certificates/Introduction%20to%20Python.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Introduction%20to%20Python.jpg"
+                                alt="Introduction to Python certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Introduction to Python</strong>
+                        <small>Programming</small>
+                    </button>
+                    <button class="moment" type="button" data-category="data"
+                        data-title="Microsoft Excel Beginner to Advance"
+                        data-image="Images/Certificates/Microsoft%20excel%20Beginner%20to%20Advance.png">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Microsoft%20excel%20Beginner%20to%20Advance.png"
+                                alt="Microsoft Excel Beginner to Advance certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Microsoft Excel Beginner to Advance</strong>
+                        <small>Data Analysis</small>
+                    </button>
+                    <button class="moment" type="button" data-category="programming" data-title="Python Intermediate"
+                        data-image="Images/Certificates/Python%20intermediate.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Python%20intermediate.jpg"
+                                alt="Python Intermediate certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Python Intermediate</strong>
+                        <small>Programming</small>
+                    </button>
+                    <button class="moment" type="button" data-category="programming" data-title="Introduction to C"
+                        data-image="Images/Certificates/Introduction%20to%20C.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Introduction%20to%20C.jpg"
+                                alt="Introduction to C certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Introduction to C</strong>
+                        <small>Programming</small>
+                    </button>
+                    <button class="moment" type="button" data-category="programming" data-title="Introduction to C++"
+                        data-image="Images/Certificates/Introduction%20to%20C%2B%2B.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Introduction%20to%20C%2B%2B.jpg"
+                                alt="Introduction to C++ certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Introduction to C++</strong>
+                        <small>Programming</small>
+                    </button>
+                    <button class="moment" type="button" data-category="web" data-title="Introduction to CSS"
+                        data-image="Images/Certificates/Introduction%20to%20CSS.jpg">
+                        <span class="moment-img"><img loading="lazy"
+                                src="Images/Certificates/Introduction%20to%20CSS.jpg"
+                                alt="Introduction to CSS certificate"></span>
+                        <span class="moment-badge">CERTIFIED</span>
+                        <strong>Introduction to CSS</strong>
+                        <small>Web Development</small>
+                    </button>
+                    <button class="moment" type="button" data-category="other" data-title="Additional Certificate"
+                        data-image="Images/Certificates/Certificate.png">
+                        <span class="moment-img"><img loading="lazy" src="Images/Certificates/Certificate.png"
+                                alt="Additional certificate"></span>
+                        <span class="moment-badge">ACHIEVEMENT</span>
+                        <strong>Additional Certificate</strong>
+                        <small>Other</small>
                     </button>
                 </div>
 
-                <a href="mailto:parthbarure5@gmail.com"
-                   class="contact-link email-link">
+                <button class="row-arrow row-arrow--next" type="button" data-row="momentRow" data-dir="1"
+                    aria-label="Scroll certificates right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4L13.2 12z" />
+                    </svg>
+                </button>
+            </div>
+        </section>
 
-                    Send Message
-                    <i class="fa-solid fa-paper-plane"></i>
+        <!-- =====================================================
+             SKILL UNIVERSE
+        ===================================================== -->
+        <section class="section skills" id="skills">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 03 &bull; SKILLS</p>
+                <h2 class="section-title">My Skill Universe</h2>
+                <p class="section-sub">Choose a category to see what is inside.</p>
+            </header>
 
+            <div class="skill-layout">
+                <div class="skill-menu" role="tablist" aria-label="Skill categories">
+                    <button class="skill-tab is-active" type="button" role="tab" aria-selected="true"
+                        data-skills="programming">
+                        <strong>Programming</strong><small>4 languages</small>
+                    </button>
+                    <button class="skill-tab" type="button" role="tab" aria-selected="false" data-skills="frontend">
+                        <strong>Frontend</strong><small>3 technologies</small>
+                    </button>
+                    <button class="skill-tab" type="button" role="tab" aria-selected="false" data-skills="backend">
+                        <strong>Backend</strong><small>2 technologies</small>
+                    </button>
+                    <button class="skill-tab" type="button" role="tab" aria-selected="false" data-skills="data">
+                        <strong>Data Analysis</strong><small>4 tools</small>
+                    </button>
+                </div>
+
+                <div class="skill-panel" id="skillPanel" role="tabpanel" aria-live="polite">
+                    <ul class="skill-list" data-group="programming">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C</li>
+                        <li>C++</li>
+                    </ul>
+                    <ul class="skill-list" data-group="frontend" hidden>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <ul class="skill-list" data-group="backend" hidden>
+                        <li>Flask</li>
+                        <li>MySQL</li>
+                    </ul>
+                    <ul class="skill-list" data-group="data" hidden>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                        <li>Excel</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ORIGINALS (Projects)
+        ===================================================== -->
+        <section class="section originals" id="originals">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 04 &bull; PROJECTS</p>
+                <h2 class="section-title">Originals</h2>
+                <p class="section-sub">Things I built and worked on.</p>
+            </header>
+
+            <div class="row-wrap">
+                <button class="row-arrow row-arrow--prev" type="button" data-row="originalRow" data-dir="-1"
+                    aria-label="Scroll projects left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z" />
+                    </svg>
+                </button>
+
+                <div class="row" id="originalRow" tabindex="0" aria-label="Projects">
+                    <article class="original original--red">
+                        <div class="original-shot"><img loading="lazy" src="Images/careergenie.png"
+                                alt="CareerGenie AI screenshot"></div>
+                        <div class="original-body">
+                            <span class="status status--live">In Development</span>
+                            <p class="original-kind">AI / WEB DEVELOPMENT</p>
+                            <h3>CareerGenie AI</h3>
+                            <p>A personalized job preparation platform that provides resume analysis, ATS scoring, job
+                                recommendations and AI-powered interview practice.</p>
+                            <ul class="tags">
+                                <li>Python</li>
+                                <li>Flask</li>
+                                <li>MySQL</li>
+                                <li>Gemini API</li>
+                            </ul>
+                            <a class="btn btn-light btn-sm"
+                                href="https://github.com/Parthreddy12/CareerGenie-AI-Personalized-Job-Preparation-Platform"
+                                target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="original original--gold">
+                        <div class="original-shot"><img loading="lazy" src="Images/college-portal.png"
+                                alt="College Information Portal screenshot"></div>
+                        <div class="original-body">
+                            <span class="status">Completed</span>
+                            <p class="original-kind">WEB DEVELOPMENT</p>
+                            <h3>College Information Portal</h3>
+                            <p>A college information website designed to provide students with easy access to college
+                                information and academic resources.</p>
+                            <ul class="tags">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                            </ul>
+                            <a class="btn btn-light btn-sm"
+                                href="https://github.com/Parthreddy12/SVML-learnspace-acadmic-resources-portal"
+                                target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                </svg>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="original original--blue">
+                        <div class="original-shot"><img loading="lazy" src="Images/cyber-shield.png"
+                                alt="Cyber Shield Login System screenshot"></div>
+                        <div class="original-body">
+                            <span class="status">Completed</span>
+                            <p class="original-kind">PYTHON DEVELOPMENT</p>
+                            <h3>Cyber Shield Login System</h3>
+                            <p>A Python-based login system featuring password masking, password validation and OTP
+                                verification.</p>
+                            <ul class="tags">
+                                <li>Python</li>
+                                <li>OTP</li>
+                                <li>Authentication</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="row-arrow row-arrow--next" type="button" data-row="originalRow" data-dir="1"
+                    aria-label="Scroll projects right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4L13.2 12z" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             RESUME
+        ===================================================== -->
+        <section class="section resume" id="resume">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 05 &bull; RESUME</p>
+                <h2 class="section-title">Continue Watching</h2>
+            </header>
+
+            <div class="resume-card panel" data-reveal>
+                <a class="resume-preview" href="assets/Parth-Barure-Resume.pdf" target="_blank" rel="noopener"
+                    aria-label="Open the resume PDF">
+                    <img loading="lazy" src="assets/resume-preview.jpg" alt="Preview of Parth Barure's resume">
+                    <span class="resume-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </span>
+                    <span class="progress" aria-hidden="true"><i></i></span>
                 </a>
 
+                <div class="resume-body">
+                    <p class="eyebrow">SEEKING A DATA ANALYST INTERNSHIP</p>
+                    <h3>Turning skills into opportunities</h3>
+                    <p>
+                        I am a Computer Science student passionate about data analysis, Python and technology. My resume
+                        covers my education, technical skills and the projects I have built.
+                    </p>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>Excel</li>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                    </ul>
+                    <div class="resume-actions">
+                        <a class="btn btn-light" href="assets/Parth-Barure-Resume.pdf" download>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
+                            </svg>
+                            Download Resume
+                        </a>
+                        <a class="btn btn-glass" href="assets/Parth-Barure-Resume.pdf" target="_blank"
+                            rel="noopener">View Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             JOURNEY
+        ===================================================== -->
+        <section class="section journey" id="journey">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 06 &bull; TIMELINE</p>
+                <h2 class="section-title">My Journey</h2>
+            </header>
+
+            <div class="chips" role="tablist" aria-label="Seasons">
+                <button class="chip is-active" type="button" role="tab" aria-selected="true"
+                    data-season="1">Season 1 &middot; Foundations</button>
+                <button class="chip" type="button" role="tab" aria-selected="false" data-season="2">Season 2 &middot;
+                    Computer Science</button>
+                <button class="chip" type="button" role="tab" aria-selected="false" data-season="3">Season 3 &middot;
+                    Building</button>
             </div>
 
-            <div class="card-number">02</div>
+            <div class="season is-active" data-season-panel="1">
+                <article class="episode"><span class="episode-no">2022</span><strong>10th</strong><small>Shree Keshavraj
+                        Vidyalay, Latur</small></article>
+                <article class="episode"><span class="episode-no">2024</span><strong>12th Science</strong><small>Jaikranti
+                        Junior College, Latur</small></article>
+            </div>
 
+            <div class="season" data-season-panel="2" hidden>
+                <article class="episode"><span class="episode-no">2024</span><strong>B.Sc. Computer
+                        Science</strong><small>Swami Vivekanand Mahavidyalaya, Latur</small></article>
+                <article class="episode"><span class="episode-no">FEB 2025</span><strong>Introduction to C</strong>
+                    <small>SoloLearn certificate</small>
+                </article>
+                <article class="episode"><span class="episode-no">FEB 2026</span><strong>MY Bharat Budget
+                        Quest</strong><small>Participation</small></article>
+                <article class="episode"><span class="episode-no">JUN 2026</span><strong>HTML and C++</strong>
+                    <small>Two new certificates</small>
+                </article>
+                <article class="episode"><span class="episode-no">JUL 2026</span><strong>CSS and Python</strong>
+                    <small>Two new certificates</small>
+                </article>
+                <article class="episode"><span class="episode-no">SEP 2026</span><strong>Python
+                        Intermediate</strong><small>Certificate</small></article>
+                <article class="episode"><span class="episode-no">2026</span><strong>Excel Beginner to
+                        Advance</strong><small>Skill Course certificate</small></article>
+            </div>
+
+            <div class="season" data-season-panel="3" hidden>
+                <article class="episode"><span class="episode-no">NOW</span><strong>CareerGenie AI</strong>
+                    <small>Python, Flask, MySQL, Gemini API</small>
+                </article>
+                <article class="episode"><span class="episode-no">DONE</span><strong>College Information
+                        Portal</strong><small>HTML and CSS</small></article>
+                <article class="episode"><span class="episode-no">DONE</span><strong>Cyber Shield Login
+                        System</strong><small>Python, OTP verification</small></article>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             TOP PICKS
+        ===================================================== -->
+        <section class="section picks" id="picks">
+            <header class="section-head">
+                <p class="eyebrow">EPISODE 07 &bull; FAVOURITES</p>
+                <h2 class="section-title">Parth's Top Picks</h2>
+                <p class="section-sub">The tools I reach for most when working with data.</p>
+            </header>
+
+            <ol class="pick-row">
+                <li class="pick pick--red"><span class="pick-no" aria-hidden="true">1</span><strong>Python</strong>
+                    <small>CareerGenie AI, Cyber Shield</small>
+                </li>
+                <li class="pick pick--gold"><span class="pick-no" aria-hidden="true">2</span><strong>SQL</strong>
+                    <small>MySQL database work</small>
+                </li>
+                <li class="pick pick--green"><span class="pick-no" aria-hidden="true">3</span><strong>Excel</strong>
+                    <small>Skill Course certificate</small>
+                </li>
+                <li class="pick pick--blue"><span class="pick-no" aria-hidden="true">4</span><strong>Pandas</strong>
+                    <small>Data analysis</small>
+                </li>
+                <li class="pick pick--violet"><span class="pick-no" aria-hidden="true">5</span><strong>NumPy</strong>
+                    <small>Numerical computing</small>
+                </li>
+            </ol>
+        </section>
+
+        <!-- =====================================================
+             CONTACT: TO BE CONTINUED
+        ===================================================== -->
+        <section class="section contact" id="contact">
+            <div class="contact-hero">
+                <h2 class="contact-title">TO BE CONTINUED...</h2>
+                <p class="contact-name">PARTH RAJKUMAR BARURE</p>
+                <p class="contact-place">Latur, Maharashtra, India</p>
+
+                <div class="contact-actions">
+                    <a class="btn btn-red" href="mailto:parthbarure5@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+                        </svg>
+                        Let's Talk
+                    </a>
+                    <a class="btn btn-glass" href="assets/Parth-Barure-Resume.pdf" target="_blank"
+                        rel="noopener">Resume</a>
+                </div>
+
+                <ul class="socials" aria-label="Social links">
+                    <li><a href="https://github.com/Parthreddy12" aria-label="GitHub" target="_blank"
+                            rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/parth-barure-a94a91323" aria-label="LinkedIn"
+                            target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                            </svg></a></li>
+                    <li><a href="https://www.instagram.com/parth.barure" aria-label="Instagram" target="_blank"
+                            rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+                            </svg></a></li>
+                    <li><a href="https://www.facebook.com/share/1ArCxM8eQZ/" aria-label="Facebook" target="_blank"
+                            rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+                            </svg></a></li>
+                    <li><a href="https://www.snapchat.com/add/parthbarure5" aria-label="Snapchat" target="_blank"
+                            rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z" />
+                            </svg></a></li>
+                    <li><a href="https://api.whatsapp.com/send/?phone=8669162436&text&type=phone_number&app_absent=0"
+                            aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg></a></li>
+                </ul>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <p class="contact-form-title">Or leave a message</p>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Your name</span>
+                            <input type="text" id="cfName" name="name" autocomplete="name" required>
+                        </label>
+                        <label class="field">
+                            <span>Your email</span>
+                            <input type="email" id="cfEmail" name="email" autocomplete="email" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>Message</span>
+                        <textarea id="cfMessage" name="message" rows="4" required></textarea>
+                    </label>
+                    <button class="btn btn-light" type="submit">Send message</button>
+                    <p class="form-status" id="formStatus" role="status"></p>
+                </form>
+            </div>
+
+            <footer class="footer">
+                <p>&copy; 2026 Parth Barure &bull; B.Sc. Computer Science &bull; Developer</p>
+                <button class="link-btn" id="replayIntro" type="button">Replay intro</button>
+            </footer>
+        </section>
+    </main>
+
+    <!-- =====================================================
+         MORE INFO MODAL
+    ===================================================== -->
+    <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+        <div class="modal-box">
+            <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+            <p class="eyebrow">MORE INFO</p>
+            <h3 id="infoTitle">Parth Barure</h3>
+            <dl class="info-list">
+                <div><dt>Studying</dt><dd>B.Sc. Computer Science, Swami Vivekanand Mahavidyalaya, Latur (2024 &ndash; 2027)</dd></div>
+                <div><dt>Looking for</dt><dd>A Data Analyst internship</dd></div>
+                <div><dt>Career goal</dt><dd>Ethical Hacker or Cybersecurity Engineer, alongside Frontend Development</dd></div>
+                <div><dt>Languages</dt><dd>English, Hindi, Marathi, Sanskrit</dd></div>
+                <div><dt>Location</dt><dd>Latur, Maharashtra, India</dd></div>
+            </dl>
+            <a class="btn btn-light" href="#contact" data-close>Get in touch</a>
         </div>
-
     </div>
 
-</section>
-
-
-<footer>
-    <div class="social">
-        <h2>
-            ©2026 Parth Barure | Developer | BSc CS
-        </h2>
-        <a class="icon instagram" href="https://www.instagram.com/parth.barure?igsh=dHEzbXIwbDc3YzQw"><i
-                class="slide-up fab fa-instagram" style="color:#e22d66; animation-delay:0.4s;"></i></a>
-        <a class="icon facebook" href="https://www.facebook.com/share/1ArCxM8eQZ/"><i class="slide-up fab fa-facebook"
-                style="color:blue; animation-delay:0.3s;"></i></a>
-        <a class="icon github" href="https://github.com/Parthreddy12"><i class="slide-up fab fa-github"
-                style="color:white; animation-delay:0.2s;"></i></a>
-        <a class="icon linkedin"
-            href="https://www.linkedin.com/in/parth-barure-a94a91323?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i
-                class="slide-up fab fa-linkedin" style="color:#0044ff; animation-delay:0.2s;"></i></a>
-        <a class="icon snapchat" href="https://www.snapchat.com/add/parthbarure5?share_id=gZdhUwbpnNo&locale=en-US"><i
-                class="slide-up fab fa-snapchat" style="color:yellow; animation-delay:0.3s;"></i></a>
-        <a class="icon whatsapp"
-            href="https://api.whatsapp.com/send/?phone=8669162436&text&type=phone_number&app_absent=0"><i
-                class="slide-up fab fa-whatsapp" style="color:#00ff04; animation-delay:0.4s;"></i></a>
-
+    <!-- =====================================================
+         CERTIFICATE VIEWER
+    ===================================================== -->
+    <div class="modal modal--wide" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"
+        hidden>
+        <div class="modal-box modal-box--wide">
+            <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+            <h3 id="lightboxTitle"></h3>
+            <img id="lightboxImg" src="" alt="">
+        </div>
     </div>
-</footer>
 
-    <!-- Smooth scrolling libraries (self-hosted in vendor/) -->
     <script src="vendor/gsap.min.js"></script>
     <script src="vendor/ScrollTrigger.min.js"></script>
     <script src="vendor/lenis.min.js"></script>
-
-    <script src="src/smooth-scroll.js"></script>
-    <script src="src/animations.js"></script>
-    <script src="script.js"></script>
-    <script src="src/certificates.js"></script>
-    <script src="src/resume.js"></script>
-    <script src="src/contact.js"></script>
+    <script src="js/main.js"></script>
 </body>
 
 </html>
